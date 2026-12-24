@@ -1,0 +1,20 @@
+# Publishes to npm when a version tag is pushed, with a provenance statement, as n8n requires.
+# npm must list this repository and this file as a trusted publisher, so no npm token is kept here.
+name: Publish
+on:
+  push:
+    tags: ['*.*.*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*', cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run release
