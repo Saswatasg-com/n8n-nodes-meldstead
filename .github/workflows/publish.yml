@@ -1,5 +1,6 @@
-# Publishes to npm when a version tag is pushed, with a provenance statement, as n8n requires.
-# npm must list this repository and this file as a trusted publisher, so no npm token is kept here.
+# Sends a release to npm when a version tag is pushed, with a provenance statement, as n8n requires.
+# npm lists this repository and this file as a trusted publisher, so no npm token is kept here. It may
+# only stage a release: a maintainer approves it on npmjs.com (Staged Packages) with their security key.
 name: Publish
 on:
   push:
@@ -17,4 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
-      - run: npm run release
+      - run: npm run lint
+      - run: npm --version
+      - run: npm stage publish
+        env: { RELEASE_MODE: 'true', NPM_CONFIG_PROVENANCE: 'true' }
