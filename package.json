@@ -17,7 +17,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/Saswatasg-com/n8n-nodes-meldstead.git"
+		"url": "git+https://github.com/Saswatasg-com/n8n-nodes-meldstead.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
@@ -28,7 +28,8 @@
 		"prepublishOnly": "n8n-node prerelease"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"!dist/*.tsbuildinfo"
 	],
 	"n8n": {
 		"n8nNodesApiVersion": 1,
